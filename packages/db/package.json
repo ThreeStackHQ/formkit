@@ -1,0 +1,20 @@
+{
+  "name": "@formkit/db",
+  "version": "0.0.1",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.40.0",
+    "@neondatabase/serverless": "^0.10.4",
+    "nanoid": "^5.0.9"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.30.4",
+    "typescript": "^5.7.3",
+    "@types/node": "^22.13.5"
+  }
+}

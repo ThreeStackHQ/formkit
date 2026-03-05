@@ -1,0 +1,40 @@
+{
+  "name": "@formkit/web",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@formkit/db": "workspace:*",
+    "next": "14.2.29",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "next-auth": "5.0.0-beta.25",
+    "bcryptjs": "^2.4.3",
+    "nanoid": "^5.0.9",
+    "zod": "^3.24.1",
+    "stripe": "^17.5.0",
+    "resend": "^4.1.2",
+    "bullmq": "^5.34.8",
+    "@aws-sdk/client-s3": "^3.726.1",
+    "tailwindcss": "^3.4.17",
+    "clsx": "^2.1.1",
+    "busboy": "^1.6.0",
+    "drizzle-orm": "^0.40.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/busboy": "^1.5.4",
+    "@types/node": "^22.13.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "typescript": "^5.7.3",
+    "postcss": "^8.5.1",
+    "autoprefixer": "^10.4.20"
+  }
+}
