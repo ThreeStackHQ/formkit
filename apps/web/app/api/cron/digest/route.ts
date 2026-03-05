@@ -4,11 +4,10 @@ import { getDb, forms, submissions, workspaces, users } from '@formkit/db';
 import { getResend } from '@/lib/resend';
 
 export async function GET(req: NextRequest) {
-  const secret =
-    req.headers.get('x-cron-secret') ??
-    req.nextUrl.searchParams.get('secret');
+  // SEC-011: only accept secret via header, not query string (avoids log exposure)
+  const secret = req.headers.get('x-cron-secret');
 
-  if (secret !== process.env.CRON_SECRET) {
+  if (!secret || secret !== process.env.CRON_SECRET) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 

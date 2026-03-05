@@ -10,8 +10,41 @@ const SignupSchema = z.object({
   password: z.string().min(8),
 });
 
+// SEC-012: rate limit signup — 5 attempts per IP per 15 minutes
+interface SignupRateEntry {
+  count: number;
+  resetAt: number;
+}
+const signupLimiter = new Map<string, SignupRateEntry>();
+const SIGNUP_LIMIT = 5;
+const SIGNUP_WINDOW_MS = 15 * 60_000;
+
+function checkSignupRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const entry = signupLimiter.get(ip);
+  if (!entry || now > entry.resetAt) {
+    signupLimiter.set(ip, { count: 1, resetAt: now + SIGNUP_WINDOW_MS });
+    return true;
+  }
+  if (entry.count >= SIGNUP_LIMIT) return false;
+  entry.count++;
+  return true;
+}
+
 export async function POST(req: NextRequest) {
   try {
+    const ip =
+      req.headers.get('x-real-ip') ??
+      req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
+      '127.0.0.1';
+
+    if (!checkSignupRateLimit(ip)) {
+      return NextResponse.json(
+        { error: 'Too many signup attempts. Try again later.' },
+        { status: 429 },
+      );
+    }
+
     const body: unknown = await req.json();
     const parsed = SignupSchema.safeParse(body);
     if (!parsed.success) {

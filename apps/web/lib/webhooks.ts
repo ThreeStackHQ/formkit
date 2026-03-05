@@ -8,8 +8,14 @@ export async function sendWebhook(
 ): Promise<void> {
   const body = JSON.stringify(payload);
   const timestamp = Date.now().toString();
+  // SEC-002: require NEXTAUTH_SECRET — never use a predictable fallback
+  const secret = process.env.NEXTAUTH_SECRET;
+  if (!secret) {
+    throw new Error('NEXTAUTH_SECRET is required for webhook signing');
+  }
+
   const signature = crypto
-    .createHmac('sha256', process.env.NEXTAUTH_SECRET ?? 'formkit-secret')
+    .createHmac('sha256', secret)
     .update(`${timestamp}.${body}`)
     .digest('hex');
 
